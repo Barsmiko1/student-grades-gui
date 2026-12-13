@@ -253,4 +253,8 @@ void MainForm::averageMenuItem_Click(Object^ sender, EventArgs^ e) {
     calculate(false);
 }
 
+void MainForm::medianMenuItem_Click(Object^ sender, EventArgs^ e) {
+    calculate(true);
+}
+
 }
