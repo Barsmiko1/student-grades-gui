@@ -223,4 +223,30 @@ void MainForm::saveResultsMenuItem_Click(Object^ sender, EventArgs^ e) {
     }
 }
 
+// Gives the text of the data box to the normal C++ code (Results.cpp)
+// and shows the result text in the results box.
+void MainForm::calculate(bool useMedian) {
+    // String^ (.NET text) -> std::string (C++ text)
+    std::string data = msclr::interop::marshal_as<std::string>(dataTextBox->Text);
+
+    try {
+        std::vector<Student> students = readStudentsFromText(data);
+        std::string results = makeResultsText(students, useMedian);
+
+        // std::string -> String^
+        resultsTextBox->Text = fixLineEnds(msclr::interop::marshal_as<String^>(results));
+
+        if (useMedian) {
+            showStatus("Final grades calculated with the median of the homework.");
+        } else {
+            showStatus("Final grades calculated with the average of the homework.");
+        }
+    } catch (const std::exception& error) {
+        // the SD1 code throws normal C++ exceptions when the data is wrong
+        resultsTextBox->Clear();
+        MessageBox::Show(msclr::interop::marshal_as<String^>(std::string(error.what())), "Wrong data",
+                         MessageBoxButtons::OK, MessageBoxIcon::Warning);
+    }
+}
+
 }
