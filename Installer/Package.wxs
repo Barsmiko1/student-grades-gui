@@ -1,0 +1,22 @@
+<!--
+  The installer (.msi) of Student Grades.
+  Creator: John Michael, organization: VVK.
+  The program is installed into C:\Program Files\VVK\John_Michael
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+  <Package Name="Student Grades"
+           Manufacturer="VVK"
+           Version="1.0.0"
+           Language="1033"
+           UpgradeCode="C4CCD832-565F-497B-848E-58284173E18A">
+
+    <!-- Manufacturer here is the "Author" of the .msi file -->
+    <SummaryInformation Manufacturer="John Michael"
+                        Description="Student Grades 1.0 installer" />
+    <Property Id="ARPCONTACT" Value="John Michael" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+  </Package>
+</Wix>
