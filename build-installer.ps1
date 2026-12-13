@@ -15,3 +15,15 @@ Write-Host "MSBuild: $msbuild"
 if ($LASTEXITCODE -ne 0) {
     throw "Building the program failed"
 }
+
+# The files are in Visual Studio: VC\Redist\MSVC\<version>\x64\Microsoft.VC143.CRT
+$crtFolder = Get-ChildItem "$vsFolder\VC\Redist\MSVC" -Recurse -Directory -Filter "Microsoft.VC*.CRT" |
+    Where-Object { $_.Parent.Name -eq "x64" -and $_.FullName -notlike "*onecore*" } |
+    Sort-Object FullName -Descending |
+    Select-Object -First 1
+Write-Host "Visual C++ runtime: $($crtFolder.FullName)"
+
+New-Item -ItemType Directory -Force runtime | Out-Null
+foreach ($dll in "msvcp140.dll", "vcruntime140.dll", "vcruntime140_1.dll") {
+    Copy-Item (Join-Path $crtFolder.FullName $dll) runtime
+}
