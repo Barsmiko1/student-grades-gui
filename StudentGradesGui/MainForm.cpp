@@ -166,4 +166,16 @@ void MainForm::openDataFile(String^ fileName) {
     }
 }
 
+void MainForm::openMenuItem_Click(Object^ sender, EventArgs^ e) {
+    OpenFileDialog^ dialog = gcnew OpenFileDialog();
+    dialog->Title = "Open student data file";
+    dialog->Filter = "Text files (*.txt)|*.txt|All files (*.*)|*.*";
+    // the example file Students.txt is installed next to the program
+    dialog->InitialDirectory = Application::StartupPath;
+
+    if (dialog->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+        openDataFile(dialog->FileName);
+    }
+}
+
 }
