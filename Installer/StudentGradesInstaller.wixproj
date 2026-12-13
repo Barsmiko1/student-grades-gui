@@ -1,0 +1,14 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <!-- the name of the .msi file -->
+    <OutputName>StudentGradesSetup</OutputName>
+    <!-- 64 bit installer, so the program goes to C:\Program Files (not Program Files (x86)) -->
+    <InstallerPlatform>x64</InstallerPlatform>
+    <!-- folders that Package.wxs uses as $(var.ProgramFolder), $(var.DataFolder) and $(var.RuntimeFolder) -->
+    <DefineConstants>ProgramFolder=..\x64\Release;DataFolder=..\StudentGradesGui;RuntimeFolder=..\runtime</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- the standard installer dialogs (welcome, license, install folder) -->
+    <PackageReference Include="WixToolset.UI.wixext" Version="5.0.2" />
+  </ItemGroup>
+</Project>
