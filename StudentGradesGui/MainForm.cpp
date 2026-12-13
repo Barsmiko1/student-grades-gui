@@ -198,4 +198,29 @@ void MainForm::saveDataMenuItem_Click(Object^ sender, EventArgs^ e) {
     }
 }
 
+void MainForm::saveResultsMenuItem_Click(Object^ sender, EventArgs^ e) {
+    if (resultsTextBox->Text->Length == 0) {
+        MessageBox::Show("There are no results yet. Use the Calculate menu first.", "No results",
+                         MessageBoxButtons::OK, MessageBoxIcon::Information);
+        return;
+    }
+
+    SaveFileDialog^ dialog = gcnew SaveFileDialog();
+    dialog->Title = "Choose the result file";
+    dialog->Filter = "Text files (*.txt)|*.txt|All files (*.*)|*.*";
+    dialog->DefaultExt = "txt";
+    dialog->FileName = "Results.txt";
+    dialog->InitialDirectory = Environment::GetFolderPath(Environment::SpecialFolder::MyDocuments);
+
+    if (dialog->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+        try {
+            File::WriteAllText(dialog->FileName, resultsTextBox->Text);
+            showStatus("Results saved to " + dialog->FileName);
+        } catch (Exception^ error) {
+            MessageBox::Show("Can not save the file:\n" + error->Message, "Error",
+                             MessageBoxButtons::OK, MessageBoxIcon::Error);
+        }
+    }
+}
+
 }
