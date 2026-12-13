@@ -27,3 +27,12 @@ New-Item -ItemType Directory -Force runtime | Out-Null
 foreach ($dll in "msvcp140.dll", "vcruntime140.dll", "vcruntime140_1.dll") {
     Copy-Item (Join-Path $crtFolder.FullName $dll) runtime
 }
+
+dotnet build Installer\StudentGradesInstaller.wixproj -c Release
+if ($LASTEXITCODE -ne 0) {
+    throw "Building the installer failed"
+}
+
+New-Item -ItemType Directory -Force output | Out-Null
+Get-ChildItem Installer\bin -Recurse -Filter StudentGradesSetup.msi | Copy-Item -Destination output
+Get-ChildItem output
