@@ -26,5 +26,19 @@
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder" />
     <StandardDirectory Id="DesktopFolder" />
+
+    <ComponentGroup Id="ProgramFiles" Directory="INSTALLFOLDER">
+      <Component>
+        <File Source="$(var.ProgramFolder)\StudentGradesGui.exe" KeyPath="yes">
+          <Shortcut Name="Student Grades" Directory="ProgramMenuFolder"
+                    Advertise="yes" Icon="AppIcon.exe" WorkingDirectory="INSTALLFOLDER" />
+          <Shortcut Name="Student Grades" Directory="DesktopFolder"
+                    Advertise="yes" Icon="AppIcon.exe" WorkingDirectory="INSTALLFOLDER" />
+        </File>
+      </Component>
+      <Component>
+        <File Source="$(var.DataFolder)\Students.txt" />
+      </Component>
+    </ComponentGroup>
   </Package>
 </Wix>
