@@ -81,4 +81,11 @@ void MainForm::createTextBoxes() {
     this->Controls->Add(table);
 }
 
+void MainForm::createStatusBar() {
+    StatusStrip^ statusBar = gcnew StatusStrip();
+    statusLabel = gcnew ToolStripStatusLabel();
+    statusBar->Items->Add(statusLabel);
+    this->Controls->Add(statusBar);
+}
+
 }
