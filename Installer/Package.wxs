@@ -69,5 +69,8 @@
 
     <Icon Id="AppIcon.exe" SourceFile="$(var.ProgramFolder)\StudentGradesGui.exe" />
     <Property Id="ARPPRODUCTICON" Value="AppIcon.exe" />
+
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
   </Package>
 </Wix>
