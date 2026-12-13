@@ -18,5 +18,13 @@
     <Property Id="ARPCONTACT" Value="John Michael" />
     <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
     <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="VVKFOLDER" Name="VVK">
+        <Directory Id="INSTALLFOLDER" Name="John_Michael" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+    <StandardDirectory Id="DesktopFolder" />
   </Package>
 </Wix>
