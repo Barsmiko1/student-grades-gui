@@ -66,5 +66,8 @@
     </Property>
     <Launch Condition="Installed OR NETFRAMEWORKRELEASE"
             Message="Student Grades needs Microsoft .NET Framework 4.8. Please install it first." />
+
+    <Icon Id="AppIcon.exe" SourceFile="$(var.ProgramFolder)\StudentGradesGui.exe" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.exe" />
   </Package>
 </Wix>
