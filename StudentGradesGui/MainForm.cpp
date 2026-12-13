@@ -148,4 +148,10 @@ void MainForm::showStatus(String^ message) {
     statusLabel->Text = message;
 }
 
+// A Windows text box needs "\r\n" at the end of every line.
+// Files made on Linux or Mac have only "\n", so we change them.
+String^ MainForm::fixLineEnds(String^ text) {
+    return text->Replace("\r\n", "\n")->Replace("\n", "\r\n");
+}
+
 }
