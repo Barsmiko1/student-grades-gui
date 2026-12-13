@@ -1,0 +1,14 @@
+# Visual Studio files
+.vs/
+*.user
+x64/
+Debug/
+Release/
+
+# WiX installer build folders
+Installer/bin/
+Installer/obj/
+
+# made by build-installer.ps1
+runtime/
+output/
