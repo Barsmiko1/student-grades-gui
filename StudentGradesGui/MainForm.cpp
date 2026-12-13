@@ -39,4 +39,46 @@ MainForm::MainForm() {
     showStatus("Open a data file (File > Open data file) or type the students into the left box.");
 }
 
+// Makes two text boxes next to each other: data on the left, results on the right.
+void MainForm::createTextBoxes() {
+    dataTextBox = gcnew TextBox();
+    dataTextBox->Multiline = true;
+    dataTextBox->ScrollBars = ScrollBars::Both;
+    dataTextBox->WordWrap = false;
+    dataTextBox->Dock = DockStyle::Fill;
+    dataTextBox->Font = gcnew System::Drawing::Font("Consolas", 10);
+
+    resultsTextBox = gcnew TextBox();
+    resultsTextBox->Multiline = true;
+    resultsTextBox->ScrollBars = ScrollBars::Both;
+    resultsTextBox->WordWrap = false;
+    resultsTextBox->Dock = DockStyle::Fill;
+    resultsTextBox->Font = gcnew System::Drawing::Font("Consolas", 10);
+    resultsTextBox->ReadOnly = true; // the user can not change the results
+    resultsTextBox->BackColor = System::Drawing::SystemColors::Window;
+
+    GroupBox^ dataGroup = gcnew GroupBox();
+    dataGroup->Text = "Student data: name surname homework marks... exam";
+    dataGroup->Dock = DockStyle::Fill;
+    dataGroup->Controls->Add(dataTextBox);
+
+    GroupBox^ resultsGroup = gcnew GroupBox();
+    resultsGroup->Text = "Results";
+    resultsGroup->Dock = DockStyle::Fill;
+    resultsGroup->Controls->Add(resultsTextBox);
+
+    // a table with two columns, each column takes half of the width
+    TableLayoutPanel^ table = gcnew TableLayoutPanel();
+    table->Dock = DockStyle::Fill;
+    table->ColumnCount = 2;
+    table->RowCount = 1;
+    table->ColumnStyles->Add(gcnew ColumnStyle(SizeType::Percent, 50));
+    table->ColumnStyles->Add(gcnew ColumnStyle(SizeType::Percent, 50));
+    table->RowStyles->Add(gcnew RowStyle(SizeType::Percent, 100));
+    table->Controls->Add(dataGroup, 0, 0);
+    table->Controls->Add(resultsGroup, 1, 0);
+
+    this->Controls->Add(table);
+}
+
 }
