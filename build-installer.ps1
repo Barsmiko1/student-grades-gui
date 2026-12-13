@@ -10,3 +10,8 @@ $vsFolder = & $vswhere -latest -products * -requires Microsoft.Component.MSBuild
 $msbuild = & $vswhere -latest -products * -requires Microsoft.Component.MSBuild -find "MSBuild\**\Bin\MSBuild.exe" | Select-Object -First 1
 Write-Host "Visual Studio: $vsFolder"
 Write-Host "MSBuild: $msbuild"
+
+& $msbuild StudentGradesGui.sln /p:Configuration=Release /p:Platform=x64 /m
+if ($LASTEXITCODE -ne 0) {
+    throw "Building the program failed"
+}
