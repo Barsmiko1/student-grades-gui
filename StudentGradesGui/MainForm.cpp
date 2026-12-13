@@ -257,4 +257,18 @@ void MainForm::medianMenuItem_Click(Object^ sender, EventArgs^ e) {
     calculate(true);
 }
 
+void MainForm::aboutMenuItem_Click(Object^ sender, EventArgs^ e) {
+    MessageBox::Show(
+        "Student Grades\n"
+        "Version 1.0\n\n"
+        "Author: John Michael\n"
+        "Organization: VVK\n\n"
+        "The program reads students and their marks (homework marks and the exam mark),\n"
+        "then calculates the final grade:\n"
+        "Final = 0.4 * homework (average or median) + 0.6 * exam\n"
+        "A student with a final grade below 5 has failed.\n\n"
+        "This is the window (GUI) version of SD1 v1.0.",
+        "About Student Grades", MessageBoxButtons::OK, MessageBoxIcon::Information);
+}
+
 }
