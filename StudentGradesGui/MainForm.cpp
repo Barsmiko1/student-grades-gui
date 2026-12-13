@@ -88,4 +88,60 @@ void MainForm::createStatusBar() {
     this->Controls->Add(statusBar);
 }
 
+void MainForm::createMenu() {
+    MenuStrip^ mainMenu = gcnew MenuStrip();
+
+    // File menu: read data from a file, save data, choose the result file, exit
+    ToolStripMenuItem^ fileMenu = gcnew ToolStripMenuItem("&File");
+
+    ToolStripMenuItem^ openItem = gcnew ToolStripMenuItem("&Open data file...");
+    openItem->ShortcutKeys = static_cast<Keys>(Keys::Control | Keys::O);
+    openItem->Click += gcnew EventHandler(this, &MainForm::openMenuItem_Click);
+    fileMenu->DropDownItems->Add(openItem);
+
+    ToolStripMenuItem^ saveDataItem = gcnew ToolStripMenuItem("&Save data as...");
+    saveDataItem->ShortcutKeys = static_cast<Keys>(Keys::Control | Keys::S);
+    saveDataItem->Click += gcnew EventHandler(this, &MainForm::saveDataMenuItem_Click);
+    fileMenu->DropDownItems->Add(saveDataItem);
+
+    ToolStripMenuItem^ saveResultsItem = gcnew ToolStripMenuItem("Choose &result file and save results...");
+    saveResultsItem->ShortcutKeys = static_cast<Keys>(Keys::Control | Keys::R);
+    saveResultsItem->Click += gcnew EventHandler(this, &MainForm::saveResultsMenuItem_Click);
+    fileMenu->DropDownItems->Add(saveResultsItem);
+
+    fileMenu->DropDownItems->Add(gcnew ToolStripSeparator());
+
+    ToolStripMenuItem^ exitItem = gcnew ToolStripMenuItem("E&xit");
+    exitItem->Click += gcnew EventHandler(this, &MainForm::exitMenuItem_Click);
+    fileMenu->DropDownItems->Add(exitItem);
+
+    // Calculate menu: final grade with the average or with the median of the homework
+    ToolStripMenuItem^ calculateMenu = gcnew ToolStripMenuItem("&Calculate");
+
+    ToolStripMenuItem^ averageItem = gcnew ToolStripMenuItem("Final grade with &average");
+    averageItem->ShortcutKeys = Keys::F5;
+    averageItem->Click += gcnew EventHandler(this, &MainForm::averageMenuItem_Click);
+    calculateMenu->DropDownItems->Add(averageItem);
+
+    ToolStripMenuItem^ medianItem = gcnew ToolStripMenuItem("Final grade with &median");
+    medianItem->ShortcutKeys = Keys::F6;
+    medianItem->Click += gcnew EventHandler(this, &MainForm::medianMenuItem_Click);
+    calculateMenu->DropDownItems->Add(medianItem);
+
+    // Help menu: about the program
+    ToolStripMenuItem^ helpMenu = gcnew ToolStripMenuItem("&Help");
+
+    ToolStripMenuItem^ aboutItem = gcnew ToolStripMenuItem("&About the program");
+    aboutItem->ShortcutKeys = Keys::F1;
+    aboutItem->Click += gcnew EventHandler(this, &MainForm::aboutMenuItem_Click);
+    helpMenu->DropDownItems->Add(aboutItem);
+
+    mainMenu->Items->Add(fileMenu);
+    mainMenu->Items->Add(calculateMenu);
+    mainMenu->Items->Add(helpMenu);
+
+    this->Controls->Add(mainMenu);
+    this->MainMenuStrip = mainMenu;
+}
+
 }
