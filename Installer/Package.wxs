@@ -58,5 +58,13 @@
       <ComponentGroupRef Id="ProgramFiles" />
       <ComponentGroupRef Id="RuntimeFiles" />
     </Feature>
+
+    <!-- .NET Framework 4.5 and newer write the "Release" number here -->
+    <Property Id="NETFRAMEWORKRELEASE">
+      <RegistrySearch Root="HKLM" Key="SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full"
+                      Name="Release" Type="raw" Bitness="always64" />
+    </Property>
+    <Launch Condition="Installed OR NETFRAMEWORKRELEASE"
+            Message="Student Grades needs Microsoft .NET Framework 4.8. Please install it first." />
   </Package>
 </Wix>
