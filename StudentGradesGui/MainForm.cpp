@@ -275,4 +275,15 @@ void MainForm::exitMenuItem_Click(Object^ sender, EventArgs^ e) {
     this->Close();
 }
 
+// Runs when the window is closing (Exit menu or the X button).
+void MainForm::MainForm_FormClosing(Object^ sender, FormClosingEventArgs^ e) {
+    System::Windows::Forms::DialogResult answer = MessageBox::Show(
+        "Do you really want to close the program?", "Exit",
+        MessageBoxButtons::YesNo, MessageBoxIcon::Question);
+
+    if (answer == System::Windows::Forms::DialogResult::No) {
+        e->Cancel = true;
+    }
+}
+
 }
