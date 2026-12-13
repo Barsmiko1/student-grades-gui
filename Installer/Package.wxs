@@ -53,5 +53,10 @@
         <File Source="$(var.RuntimeFolder)\vcruntime140_1.dll" />
       </Component>
     </ComponentGroup>
+
+    <Feature Id="Main">
+      <ComponentGroupRef Id="ProgramFiles" />
+      <ComponentGroupRef Id="RuntimeFiles" />
+    </Feature>
   </Package>
 </Wix>
