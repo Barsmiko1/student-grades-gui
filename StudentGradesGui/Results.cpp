@@ -44,3 +44,11 @@ std::vector<Student> readStudentsFromText(const std::string& text) {
     }
     return students;
 }
+
+// The same compare function as in SD1 (Input.cpp).
+bool compareByName(const Student& a, const Student& b) {
+    if (a.getName() == b.getName()) {
+        return a.getSurname() < b.getSurname();
+    }
+    return a.getName() < b.getName();
+}
