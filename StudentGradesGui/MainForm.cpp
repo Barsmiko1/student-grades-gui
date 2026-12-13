@@ -271,4 +271,8 @@ void MainForm::aboutMenuItem_Click(Object^ sender, EventArgs^ e) {
         "About Student Grades", MessageBoxButtons::OK, MessageBoxIcon::Information);
 }
 
+void MainForm::exitMenuItem_Click(Object^ sender, EventArgs^ e) {
+    this->Close();
+}
+
 }
