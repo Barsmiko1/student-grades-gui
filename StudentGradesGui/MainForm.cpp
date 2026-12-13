@@ -144,4 +144,8 @@ void MainForm::createMenu() {
     this->MainMenuStrip = mainMenu;
 }
 
+void MainForm::showStatus(String^ message) {
+    statusLabel->Text = message;
+}
+
 }
