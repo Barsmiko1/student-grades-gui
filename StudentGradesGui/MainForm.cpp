@@ -154,4 +154,16 @@ String^ MainForm::fixLineEnds(String^ text) {
     return text->Replace("\r\n", "\n")->Replace("\n", "\r\n");
 }
 
+void MainForm::openDataFile(String^ fileName) {
+    try {
+        dataTextBox->Text = fixLineEnds(File::ReadAllText(fileName));
+        dataTextBox->Select(0, 0); // nothing selected, cursor at the start
+        resultsTextBox->Clear();
+        showStatus("Opened " + fileName + ". Now choose Calculate > Final grade with average or median.");
+    } catch (Exception^ error) {
+        MessageBox::Show("Can not open the file:\n" + error->Message, "Error",
+                         MessageBoxButtons::OK, MessageBoxIcon::Error);
+    }
+}
+
 }
