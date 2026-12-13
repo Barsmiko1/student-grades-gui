@@ -52,3 +52,42 @@ bool compareByName(const Student& a, const Student& b) {
     }
     return a.getName() < b.getName();
 }
+
+// Calculates every final grade, sorts the students and makes a table like SD1 prints,
+// with one more column that says if the student passed (final grade 5 or more) or failed.
+std::string makeResultsText(std::vector<Student>& students, bool useMedian) {
+    for (Student& student : students) {
+        student.calculateFinalGrade(useMedian);
+    }
+    std::sort(students.begin(), students.end(), compareByName);
+
+    std::string title = "Final (Avg.)";
+    if (useMedian) {
+        title = "Final (Med.)";
+    }
+
+    std::ostringstream out;
+    out << std::left << std::setw(15) << "Name" << std::setw(15) << "Surname"
+        << std::setw(18) << title << "Result\n";
+    out << std::string(54, '-') << "\n";
+
+    int passed = 0;
+    int failed = 0;
+    for (const Student& student : students) {
+        // operator<< from SD1 writes name, surname and the final grade
+        std::ostringstream studentText;
+        studentText << student;
+        out << std::setw(48) << studentText.str();
+
+        if (student.getFinalGrade() < 5.0) {
+            out << "failed\n";
+            failed++;
+        } else {
+            out << "passed\n";
+            passed++;
+        }
+    }
+
+    out << "\nStudents: " << students.size() << ", passed: " << passed << ", failed: " << failed << "\n";
+    return out.str();
+}
