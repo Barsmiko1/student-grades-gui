@@ -40,5 +40,18 @@
         <File Source="$(var.DataFolder)\Students.txt" />
       </Component>
     </ComponentGroup>
+
+    <!-- C++/CLI programs need these files (they are copied by build-installer.ps1) -->
+    <ComponentGroup Id="RuntimeFiles" Directory="INSTALLFOLDER">
+      <Component>
+        <File Source="$(var.RuntimeFolder)\msvcp140.dll" />
+      </Component>
+      <Component>
+        <File Source="$(var.RuntimeFolder)\vcruntime140.dll" />
+      </Component>
+      <Component>
+        <File Source="$(var.RuntimeFolder)\vcruntime140_1.dll" />
+      </Component>
+    </ComponentGroup>
   </Package>
 </Wix>
