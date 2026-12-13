@@ -178,4 +178,24 @@ void MainForm::openMenuItem_Click(Object^ sender, EventArgs^ e) {
     }
 }
 
+void MainForm::saveDataMenuItem_Click(Object^ sender, EventArgs^ e) {
+    SaveFileDialog^ dialog = gcnew SaveFileDialog();
+    dialog->Title = "Save student data";
+    dialog->Filter = "Text files (*.txt)|*.txt|All files (*.*)|*.*";
+    dialog->DefaultExt = "txt";
+    dialog->FileName = "Students.txt";
+    // Program Files is read only, so we save into Documents
+    dialog->InitialDirectory = Environment::GetFolderPath(Environment::SpecialFolder::MyDocuments);
+
+    if (dialog->ShowDialog() == System::Windows::Forms::DialogResult::OK) {
+        try {
+            File::WriteAllText(dialog->FileName, dataTextBox->Text);
+            showStatus("Data saved to " + dialog->FileName);
+        } catch (Exception^ error) {
+            MessageBox::Show("Can not save the file:\n" + error->Message, "Error",
+                             MessageBoxButtons::OK, MessageBoxIcon::Error);
+        }
+    }
+}
+
 }
